@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Empire Store Sensi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Layout: coluna de celular, 4 abas fixas embaixo. Visual escuro único. */
+:root{--bg:#0d0f14;--card:#171b24;--line:#2b3140;--fg:#f1f3f7;--mut:#9aa3b5;--hot:#ff7a1a;--ok:#4ade80;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:480px;margin:auto;padding:16px 16px 32px}
+h1{font-size:26px;line-height:1.1;margin:4px 0;text-transform:uppercase;font-style:italic}
+h1 b{color:var(--hot)}
+h2{font-size:18px;margin:0 0 8px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
+input,select,textarea{width:100%;padding:11px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:inherit}
+button,a.btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:8px;background:var(--hot);color:#160a00;font:700 15px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+button.alt,a.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button:disabled{opacity:.45}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.row span:last-child{font-weight:700;color:var(--hot);font-variant-numeric:tabular-nums;text-align:right}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:8px}
+nav button{margin:0;background:none;color:var(--mut);border-radius:0;font-size:13px;padding:16px 4px}
+nav button[aria-selected=true]{color:var(--hot);box-shadow:inset 0 -3px var(--hot)}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--fg);font-size:14px}
+.check input{width:20px;height:20px;flex:none}
+.big{font-size:44px;font-weight:800;color:var(--hot);text-align:center}
+textarea{font-size:12px;word-break:break-all}
+.msg{min-height:1.5em;color:var(--ok);font-size:13px}
+</style>
+<main>
+<h1>Empire Store <b>Sensi</b></h1>
+<p class="mut">Sensibilidade para Free Fire</p>
+<p class="card" id="semjs">Os botões ainda não funcionam porque o app não foi carregado. Se este aviso continuar, abra o app pelo navegador Chrome.</p>
+<nav role="tablist"><button aria-selected="true">Sensi</button><button aria-selected="false">FPS</button><button aria-selected="false">Prêmio</button><button aria-selected="false">VIP</button></nav>
+
+<section id="s0">
+ <form class="card" id="f">
+  <h2>Gerar minha sensi</h2>
+  <label for="marca">Marca do celular</label>
+  <select id="marca" required><option value="">Escolha</option><option>Samsung</option><option>Motorola</option><option>Xiaomi / Redmi / Poco</option><option>Apple (iPhone)</option><option>Realme</option><option>Infinix</option><option>LG</option><option>Asus</option><option>Outra</option></select>
+  <label for="modelo">Modelo</label><input id="modelo" required maxlength="40" placeholder="Ex.: Galaxy A15">
+  <label for="ram">Memória RAM</label><select id="ram"><option value="8">Até 3 GB</option><option value="4" selected>4 a 6 GB</option><option value="0">8 GB ou mais</option></select>
+  <label for="hz">Tela</label><select id="hz"><option value="6">60 Hz ou não sei</option><option value="0">90 Hz</option><option value="-4">120 Hz ou mais</option></select>
+  <button>Gerar sensi</button>
+ </form>
+ <div class="card" id="res" hidden>
+  <h2 id="rtit"></h2><div id="vals"></div>
+  <p class="mut">É um ponto de partida calculado pela RAM, tela e tipo de aparelho. Teste no treino e ajuste:</p>
+  <button class="alt" data-adj="-5">A mira passa da cabeça (baixar)</button>
+  <button class="alt" data-adj="5">A mira não chega na cabeça (subir)</button>
+  <button id="copiaS">Copiar sensi</button><p class="msg" id="m0" role="status"></p>
+ </div>
+</section>
+
+<section id="s1" hidden>
+ <div class="card"><h2>Medidor de FPS da tela</h2><div class="big" id="fps">--</div>
+  <button id="medir">Medir agora</button>
+  <p class="mut">Mede quadros desta tela do app, não de dentro do jogo. O navegador ou a economia de bateria podem limitar o número.</p></div>
+ <div class="card"><h2>Preparar o celular para jogar</h2>
+  <p class="mut">Faça cada ajuste no seu celular e marque. O app não muda nada sozinho, e o ganho depende do aparelho.</p>
+  <div id="lista"></div><p class="msg" id="prog"></p></div>
+</section>
+
+<section id="s2" hidden>
+ <div class="card" id="lock"><h2>Sensi Prêmio (grátis)</h2><p>Siga a gente para abrir. Toque nos dois botões:</p>
+  <button class="alt" id="tt">Seguir no TikTok</button><button class="alt" id="ig">Seguir no Instagram</button>
+  <p class="msg" id="m2" role="status"></p></div>
+ <div class="card" id="prem" hidden><h2>Sensi Prêmio</h2><div id="pvals"></div></div>
+</section>
+
+<section id="s3" hidden>
+ <div id="buy">
+  <div class="card"><h2>VIP por R$ 10,00</h2><p>3 perfis de sensi (rush, equilibrado e precisão), sugestão de HUD e treino diário.</p></div>
+  <div class="card"><h2>1. Faça o Pix</h2><div class="row"><span>Valor</span><span>R$ 10,00</span></div>
+   <label for="chave">Chave Pix (celular)</label><input id="chave" readonly value="24992683955"><button class="alt" data-copy="chave">Copiar chave</button>
+   <label for="brcode">Pix copia e cola (já com o valor)</label><textarea id="brcode" rows="4" readonly></textarea><button data-copy="brcode">Copiar Pix copia e cola</button></div>
+  <div class="card"><h2>2. Envie o comprovante</h2><p>Mande no Instagram da Empire Store Sensi o comprovante e o ID abaixo.</p>
+   <label for="did">ID do seu aparelho</label><input id="did" readonly><button class="alt" data-copy="did">Copiar ID</button></div>
+  <div class="card"><h2>3. Ative o VIP</h2><p class="mut">Depois de conferir o pagamento, enviamos seu código.</p>
+   <label for="cod">Código VIP</label><textarea id="cod" rows="3" placeholder="Cole o código aqui"></textarea>
+   <button id="ativar">Ativar VIP</button><p class="msg" id="m3" role="status"></p></div>
+ </div>
+ <div id="vip" hidden></div>
+</section>
+</main>
+<script>
+// COLOQUE AQUI OS LINKS DOS SEUS PERFIS (entre as aspas)
+const TIKTOK = "";
+const INSTAGRAM = "";
+const PUB = {"kty":"EC","x":"2ydYaN5RPTt5Z1jCKMReDM_WbbXEGEz1nlkGLQhvmxo","y":"E5Y26V1k3QHsrA90dZAw-NbVpxSVbn3bLHoctPucUk8","crv":"P-256"};
+
+const $ = id => document.getElementById(id);
+$('semjs').hidden = true;
+const load = (k,d) => { try { return JSON.parse(localStorage.getItem('ess_'+k)) ?? d } catch { return d } };
+const save = (k,v) => { try { localStorage.setItem('ess_'+k, JSON.stringify(v)) } catch {} };
+
+document.querySelectorAll('nav button').forEach((b,i,all) => b.onclick = () => {
+  all.forEach((x,j) => { x.setAttribute('aria-selected', i===j); $('s'+j).hidden = i!==j });
+  if (i===2) premium(); if (i===3) vipView(); scrollTo(0,0);
+});
+
+async function copiar(texto, campo) {
+  try { await navigator.clipboard.writeText(texto); return true }
+  catch { if (campo) { campo.focus(); campo.select() } return false }
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+  const t = b.textContent, el = $(b.dataset.copy);
+  b.textContent = await copiar(el.value, el) ? 'Copiado' : 'Segure no texto para copiar';
+  setTimeout(() => b.textContent = t, 2000);
+});
+
+// ---- Sensi (escala 0 a 200) ----
+const NOMES = ['Geral','Ponto vermelho','Mira 2x','Mira 4x','Mira AWM','Olhadinha'];
+const BASE = [170,160,150,140,90,130];
+const clamp = n => Math.max(0, Math.min(200, Math.round(n)));
+let cfg = load('cfg', null), atual = load('sensi', null);
+function calcular(c) {
+  const d = Number(c.ram) + Number(c.hz) - (c.marca.startsWith('Apple') ? 6 : 0);
+  return BASE.map(v => clamp(v + d));
+}
+const linhas = a => a.map((v,i) => `<div class="row"><span>${NOMES[i]}</span><span>${v}</span></div>`).join('');
+function mostrar() {
+  if (!cfg || !atual) return;
+  $('res').hidden = false; $('rtit').textContent = cfg.marca + ' ' + cfg.modelo; $('vals').innerHTML = linhas(atual);
+}
+$('f').onsubmit = e => {
+  e.preventDefault();
+  if (!$('modelo').value.trim()) return $('modelo').focus();
+  cfg = {marca:$('marca').value, modelo:$('modelo').value.trim(), ram:$('ram').value, hz:$('hz').value};
+  atual = calcular(cfg); save('cfg',cfg); save('sensi',atual); mostrar(); $('m0').textContent = '';
+  $('res').scrollIntoView({behavior:'smooth'});
+};
+document.querySelectorAll('[data-adj]').forEach(b => b.onclick = () => {
+  atual = atual.map(v => clamp(v + Number(b.dataset.adj))); save('sensi',atual); mostrar(); $('m0').textContent = 'Sensi ajustada.';
+});
+$('copiaS').onclick = async () => {
+  const t = `Empire Store Sensi - ${cfg.marca} ${cfg.modelo}\n` + atual.map((v,i) => NOMES[i]+': '+v).join('\n');
+  $('m0').textContent = await copiar(t) ? 'Sensi copiada.' : 'Não deu para copiar. Tire um print.';
+};
+if (cfg) { for (const k of ['marca','modelo','ram','hz']) $(k).value = cfg[k]; mostrar(); }
+
+// ---- FPS ----
+$('medir').onclick = () => {
+  $('medir').disabled = true; $('fps').textContent = '...';
+  let n = 0, ini;
+  requestAnimationFrame(function q(t) {
+    if (ini === undefined) ini = t; else n++;
+    if (t - ini < 3000) return requestAnimationFrame(q);
+    $('fps').textContent = Math.round(n * 1000 / (t - ini)) + ' FPS'; $('medir').disabled = false;
+  });
+};
+const DICAS = ['Reinicie o celular antes de jogar','Feche os apps abertos em segundo plano','Deixe pelo menos alguns GB de armazenamento livres','Desligue a economia de bateria durante o jogo','Se o celular tiver modo jogo, ative','Nas configurações de tela, escolha a maior taxa de atualização','No Free Fire, reduza os gráficos e ative FPS alto, se aparecer','Pause downloads e atualizações','Não jogue carregando se o aparelho estiver esquentando'];
+let feitos = load('dicas', []);
+const prog = () => $('prog').textContent = `${feitos.length} de ${DICAS.length} ajustes feitos`;
+DICAS.forEach((d,i) => {
+  const l = document.createElement('label'); l.className = 'check';
+  l.innerHTML = `<input type="checkbox" id="d${i}"><span>${d}</span>`; $('lista').append(l);
+  const c = l.firstChild; c.checked = feitos.includes(i);
+  c.onchange = () => { feitos = c.checked ? [...feitos,i] : feitos.filter(x => x!==i); save('dicas',feitos); prog() };
+}); prog();
+
+// ---- Prêmio ----
+let seguiu = load('seguiu', {});
+function premium() {
+  const ok = seguiu.tt && seguiu.ig;
+  $('lock').hidden = !!ok; $('prem').hidden = !ok;
+  if (ok) $('pvals').innerHTML = atual
+    ? '<p class="mut">Versão mais rápida da sua sensi, para quem puxa capa de perto.</p>' + linhas(atual.map((v,i) => clamp(v + [12,10,8,5,0,8][i])))
+    : '<p>Gere sua sensi na aba Sensi para ver a versão Prêmio.</p>';
+}
+for (const [id,url] of [['tt',TIKTOK],['ig',INSTAGRAM]]) {
+  const b = $(id); if (seguiu[id]) b.textContent += ' (aberto)';
+  b.onclick = () => {
+    if (!url) return $('m2').textContent = 'O link deste perfil ainda não foi adicionado.';
+    window.open(url, '_blank');
+    if (!seguiu[id]) b.textContent += ' (aberto)';
+    seguiu[id] = true; save('seguiu',seguiu); setTimeout(premium, 1500);
+  };
+}
+
+// ---- Pix (BR Code) ----
+const tlv = (id,v) => id + String(v.length).padStart(2,'0') + v;
+function crc16(s) {
+  let c = 0xFFFF;
+  for (const ch of s) { c ^= ch.charCodeAt(0) << 8; for (let i=0;i<8;i++) c = (c & 0x8000 ? (c<<1) ^ 0x1021 : c<<1) & 0xFFFF }
+  return c.toString(16).toUpperCase().padStart(4,'0');
+}
+const p = tlv('00','01') + tlv('26', tlv('00','br.gov.bcb.pix') + tlv('01','+5524992683955')) + tlv('52','0000') + tlv('53','986') + tlv('54','10.00') + tlv('58','BR') + tlv('59','EMPIRE STORE SENSI') + tlv('60','BRASIL') + tlv('62', tlv('05','***')) + '6304';
+$('brcode').value = p + crc16(p);
+
+// ---- VIP: código assinado, válido só para este aparelho ----
+let did = load('did', null);
+if (!did) { did = 'ESS-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2,'0')).join('').toUpperCase(); save('did',did) }
+$('did').value = did;
+async function valido(codigo) {
+  try {
+    const sig = Uint8Array.from(atob(codigo.replace(/\s/g,'')), c => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey('jwk', PUB, {name:'ECDSA',namedCurve:'P-256'}, false, ['verify']);
+    return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, key, sig, new TextEncoder().encode('ESS-VIP:'+did));
+  } catch { return false }
+}
+let isVip = false;
+function vipView() {
+  $('buy').hidden = isVip; $('vip').hidden = !isVip; if (!isVip) return;
+  const base = atual || BASE;
+  $('vip').innerHTML = '<div class="card"><h2>VIP ativo</h2>' + (atual ? '' : '<p>Gere sua sensi na aba Sensi para personalizar os perfis.</p>') + '</div>' +
+    [['Rush',15],['Equilibrado',0],['Precisão',-15]].map(([n,d]) => `<div class="card"><h2>Perfil ${n}</h2>${linhas(base.map(v => clamp(v+d)))}</div>`).join('') +
+    '<div class="card"><h2>HUD sugerido (3 dedos)</h2><p>Botão de tiro à direita, tamanho entre 45% e 60%. Gelo e agachar perto do polegar direito. Pulo no alto à esquerda, para o indicador.</p></div>' +
+    '<div class="card"><h2>Treino de 15 minutos</h2><p>5 min puxando para a cabeça em alvo parado.<br>5 min em alvo em movimento.<br>5 min de gelo e troca de arma.</p></div>';
+}
+$('ativar').onclick = async () => {
+  const c = $('cod').value.trim();
+  if (await valido(c)) { isVip = true; save('cod',c); vipView() }
+  else $('m3').textContent = 'Código inválido para este aparelho. Confira se copiou ele inteiro.';
+};
+valido(load('cod','')).then(ok => { isVip = ok; vipView() });
+</script>
+
+  </html>
+  
