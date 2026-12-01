@@ -7,7 +7,7 @@
 <style>
 /* Layout: coluna de celular, 4 abas fixas embaixo. Visual escuro único. */
 :root{--bg:#0d0f14;--card:#171b24;--line:#2b3140;--fg:#f1f3f7;--mut:#9aa3b5;--hot:#ff7a1a;--ok:#4ade80;color-scheme:dark}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;margin:0}
 main{max-width:480px;margin:auto;padding:16px 16px 32px}
 h1{font-size:26px;line-height:1.1;margin:4px 0;text-transform:uppercase;font-style:italic}
@@ -24,7 +24,7 @@ button:disabled{opacity:.45}
 .row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
 .row span:last-child{font-weight:700;color:var(--hot);font-variant-numeric:tabular-nums;text-align:right}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:8px}
-nav button{min-width:0;margin:0;background:none;color:var(--mut);border-radius:0;font-size:12px;padding:16px 1px}
+nav button{min-width:0;margin:0;background:none;color:var(--mut);border-radius:0;font-size:11px;padding:16px 0}
 nav button[aria-selected=true]{color:var(--hot);box-shadow:inset 0 -3px var(--hot)}
 .check{display:flex;gap:10px;align-items:flex-start;color:var(--fg);font-size:14px}
 .check input{width:20px;height:20px;flex:none}
@@ -38,7 +38,7 @@ header{display:flex;gap:12px;align-items:center}.logo{width:52px;flex:none}heade
 <header><svg class="logo" viewBox="300 85 425 630" aria-hidden="true"><path d="M342 270 L322 130 L432 204 L512 92 L592 204 L702 130 L682 270 Z" fill="#ff7a1a"/><g fill="none" stroke="#ff7a1a" stroke-width="30"><circle cx="512" cy="505" r="170"/><path d="M512 300V425M512 585V710M307 505H432M592 505H717"/></g><circle cx="512" cy="505" r="26" fill="#fff"/></svg><div><h1>Empire Store <b>Sensi</b></h1>
 <p class="mut">Sensibilidade para Free Fire</p></div></header>
 <p class="card" id="semjs">Os botões ainda não funcionam porque o app não foi carregado. Se este aviso continuar, abra o app pelo navegador Chrome.</p>
-<nav role="tablist"><button aria-selected="true" data-s="s0">Sensi</button><button aria-selected="false" data-s="s4">Avançada</button><button aria-selected="false" data-s="s1">FPS</button><button aria-selected="false" data-s="s2">Prêmio</button><button aria-selected="false" data-s="s3">VIP</button></nav>
+<nav role="tablist"><button aria-selected="true" data-s="s0">Sensi</button><button aria-selected="false" data-s="s4">Avançada</button><button aria-selected="false" data-s="s1">FPS</button><button aria-selected="false" data-s="s2">Prêmio</button><button aria-selected="false" data-s="s3">VIP</button><button aria-selected="false" data-s="s5">DPI</button></nav>
 
 <section id="s0">
  <form class="card" id="f">
@@ -73,6 +73,23 @@ header{display:flex;gap:12px;align-items:center}.logo{width:52px;flex:none}heade
   <button>Gerar sensi avançada</button>
  </form>
  <div class="card" id="ares" hidden><h2 id="atit"></h2><div id="avals"></div><button type="button" id="acopia">Copiar sensi</button><p class="msg" id="m4" role="status"></p></div>
+</section>
+
+<section id="s5" hidden>
+ <form class="card" id="fd">
+  <h2>Gerador de DPI</h2>
+  <p class="mut">DPI é a densidade da tela. Ela muda o tamanho de tudo: botões, HUD e textos. Não mexe na sensibilidade da mira.</p>
+  <label for="dmarca">Marca do celular</label><select id="dmarca" required></select>
+  <label for="dmodelo">Modelo</label><input id="dmodelo" required maxlength="40" placeholder="Ex.: Moto G04">
+  <div class="row"><span>Tela detectada</span><span id="dtela">--</span></div>
+  <div class="row"><span>DPI atual (estimado)</span><span id="datual">--</span></div>
+  <label for="dperfil">O que você quer?</label><select id="dperfil"><option value="0">Manter o padrão</option><option value="-1">Botões maiores</option><option value="1">Mais espaço na tela</option></select>
+  <button>Gerar DPI</button>
+ </form>
+ <div class="card" id="dres" hidden><h2 id="dtit"></h2><div id="dvals"></div>
+  <p class="mut" id="dcam"></p>
+  <p class="mut"><b>Antes de mexer:</b> anote o valor atual para poder voltar. Mude no máximo 10% de uma vez e teste no treino. Valores extremos podem deixar a tela difícil de usar. Mudar o DPI pode bagunçar alguns apps, e isso volta ao normal quando você restaura o valor.</p>
+  <button type="button" id="dcopia">Copiar DPI</button><p class="msg" id="m5" role="status"></p></div>
 </section>
 
 <section id="s1" hidden>
@@ -180,6 +197,32 @@ $('fa').onsubmit = e => {
 };
 $('acopia').onclick = async () => { $('m4').textContent = await copiar(avancada) ? 'Sensi copiada.' : 'Não deu para copiar. Tire um print.' };
 
+// ---- Gerador de DPI ----
+for (const k of ['marca']) { $('d'+k).innerHTML = $(k).innerHTML }
+const dpr = window.devicePixelRatio || 1;
+const pw = Math.round(Math.min(screen.width, screen.height) * dpr), ph = Math.round(Math.max(screen.width, screen.height) * dpr);
+const dpiAtual = Math.round(dpr * 160);
+$('dtela').textContent = pw + ' x ' + ph + ' px'; $('datual').textContent = dpiAtual;
+const MENUS = {Samsung:'Configurações > Opções do desenvolvedor > Menor largura', Motorola:'Configurações > Opções do desenvolvedor > Menor largura', 'Xiaomi / Redmi / Poco':'Configurações > Configurações adicionais > Opções do desenvolvedor > Menor largura', Realme:'Configurações > Opções do desenvolvedor > Menor largura', Infinix:'Configurações > Opções do desenvolvedor > Menor largura'};
+let dtexto = '';
+$('fd').onsubmit = e => {
+  e.preventDefault();
+  if (!$('dmodelo').value.trim()) return $('dmodelo').focus();
+  const marca = $('dmarca').value, modelo = $('dmodelo').value.trim(), passo = Number($('dperfil').value);
+  if (marca.startsWith('Apple')) { $('dres').hidden = false; $('dtit').textContent = marca + ' ' + modelo; $('dvals').innerHTML = ''; $('dcam').textContent = 'O iPhone não permite mudar o DPI. Use o tamanho de texto e o zoom da tela, em Ajustes.'; dtexto = ''; $('dcopia').hidden = true; return }
+  $('dcopia').hidden = false;
+  const novo = Math.round(dpiAtual * (1 + passo * 0.1) / 10) * 10;
+  const sw = Math.round(pw * 160 / novo);
+  const sw0 = Math.round(pw * 160 / dpiAtual);
+  $('dres').hidden = false; $('dtit').textContent = marca + ' ' + modelo;
+  $('dvals').innerHTML = `<div class="row"><span>DPI atual</span><span>${dpiAtual}</span></div><div class="row"><span>DPI sugerido</span><span>${novo}</span></div><div class="row"><span>Menor largura atual</span><span>${sw0}</span></div><div class="row"><span>Menor largura sugerida</span><span>${sw}</span></div>`;
+  $('dcam').textContent = 'Onde mudar: ' + (MENUS[marca] || 'Configurações > Opções do desenvolvedor > Menor largura') + '. Se não achar Opções do desenvolvedor, toque 7 vezes no número da versão em Sobre o telefone. Em alguns aparelhos o nome muda.' + (passo === 0 ? ' Você escolheu manter o padrão, então não precisa mudar nada.' : '');
+  dtexto = `Empire Store Sensi - DPI ${marca} ${modelo}\nDPI atual: ${dpiAtual}\nDPI sugerido: ${novo}\nMenor largura sugerida: ${sw}`;
+  $('m5').textContent = '';
+  $('dres').scrollIntoView({behavior:'smooth'});
+};
+$('dcopia').onclick = async () => { $('m5').textContent = await copiar(dtexto) ? 'DPI copiado.' : 'Não deu para copiar. Tire um print.' };
+
 // ---- FPS ----
 const GUIAS = {
   60: ['Funciona como meta para telas de 60 Hz ou mais.','No Free Fire, abra as configurações de vídeo e ative FPS alto, se aparecer.','Use gráficos baixos para o jogo ficar mais estável.'],
@@ -226,36 +269,4 @@ function crc16(s) {
   for (const ch of s) { c ^= ch.charCodeAt(0) << 8; for (let i=0;i<8;i++) c = (c & 0x8000 ? (c<<1) ^ 0x1021 : c<<1) & 0xFFFF }
   return c.toString(16).toUpperCase().padStart(4,'0');
 }
-const p = tlv('00','01') + tlv('26', tlv('00','br.gov.bcb.pix') + tlv('01','+5524992683955')) + tlv('52','0000') + tlv('53','986') + tlv('54','10.00') + tlv('58','BR') + tlv('59','EMPIRE STORE SENSI') + tlv('60','BRASIL') + tlv('62', tlv('05','***')) + '6304';
-$('brcode').value = p + crc16(p);
-
-// ---- VIP: código assinado, válido só para este aparelho ----
-let did = load('did', null);
-if (!did) { did = 'ESS-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2,'0')).join('').toUpperCase(); save('did',did) }
-$('did').value = did;
-async function valido(codigo) {
-  try {
-    const sig = Uint8Array.from(atob(codigo.replace(/\s/g,'')), c => c.charCodeAt(0));
-    const key = await crypto.subtle.importKey('jwk', PUB, {name:'ECDSA',namedCurve:'P-256'}, false, ['verify']);
-    return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, key, sig, new TextEncoder().encode('ESS-VIP:'+did));
-  } catch { return false }
-}
-let isVip = false;
-function vipView() {
-  $('buy').hidden = isVip; $('vip').hidden = !isVip; if (!isVip) return;
-  const base = atual || BASE;
-  $('vip').innerHTML = '<div class="card"><h2>VIP ativo</h2>' + (atual ? '' : '<p>Gere sua sensi na aba Sensi para personalizar os perfis.</p>') + '</div>' +
-    [['Rush',15],['Equilibrado',0],['Precisão',-15]].map(([n,d]) => `<div class="card"><h2>Perfil ${n}</h2>${linhas(base.map(v => clamp(v+d)))}</div>`).join('') +
-    '<div class="card"><h2>HUD sugerido (3 dedos)</h2><p>Botão de tiro à direita, tamanho entre 45% e 60%. Gelo e agachar perto do polegar direito. Pulo no alto à esquerda, para o indicador.</p></div>' +
-    '<div class="card"><h2>Treino de 15 minutos</h2><p>5 min puxando para a cabeça em alvo parado.<br>5 min em alvo em movimento.<br>5 min de gelo e troca de arma.</p></div>';
-}
-$('ativar').onclick = async () => {
-  const c = $('cod').value.trim();
-  if (await valido(c)) { isVip = true; save('cod',c); vipView() }
-  else $('m3').textContent = 'Código inválido para este aparelho. Confira se copiou ele inteiro.';
-};
-valido(load('cod','')).then(ok => { isVip = ok; vipView() });
-</script>
-
- </html>
- 
+const p = tlv('00','01') + tlv('26', tlv('00','br.gov.bcb.pix') + tlv('01','+5524992683955')) + tl
