@@ -1,6 +1,7 @@
-<link rel="manifest" href="manifest.json"><!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
 <title>Empire Store Sensi</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -87,9 +88,9 @@ textarea{font-size:12px;word-break:break-all}
  <div id="vip" hidden></div>
 </section>
 </main>
- </const> TIKTOK = "https://www.tiktok.com/@empire.sensi0";
 <script>
-// COLOQUE AQUI OS LINKS DOS SEUS PERFIS (entre as aspas ) 
+// COLOQUE AQUI OS LINKS DOS SEUS PERFIS (entre as aspas)
+const TIKTOK = "https://www.tiktok.com/@empire.sensi0";
 const INSTAGRAM = "";
 const PUB = {"kty":"EC","x":"2ydYaN5RPTt5Z1jCKMReDM_WbbXEGEz1nlkGLQhvmxo","y":"E5Y26V1k3QHsrA90dZAw-NbVpxSVbn3bLHoctPucUk8","crv":"P-256"};
 
@@ -141,7 +142,6 @@ $('copiaS').onclick = async () => {
   const t = `Empire Store Sensi - ${cfg.marca} ${cfg.modelo}\n` + atual.map((v,i) => NOMES[i]+': '+v).join('\n');
   $('m0').textContent = await copiar(t) ? 'Sensi copiada.' : 'Não deu para copiar. Tire um print.';
 };
-if (cfg) { for (const k of ['marca','modelo','ram','hz']) $(k).value = cfg[k]; mostrar(); }
 
 // ---- FPS ----
 $('medir').onclick = () => {
@@ -220,5 +220,5 @@ $('ativar').onclick = async () => {
 valido(load('cod','')).then(ok => { isVip = ok; vipView() });
 </script>
 
-  </html>
-  
+   </html>
+   
