@@ -221,4 +221,67 @@ $('ativar').onclick = async () => {
 valido(load('cod','')).then(ok => { isVip = ok; vipView() });
 </script>
 
+<section id="empire-ai" style="background:#100d18;color:white;padding:20px;border-radius:16px;margin:15px;font-family:Arial">
+  <h2 style="color:#b45cff">🤖 EMPIRE AI</h2>
+  <p>Gere uma sensibilidade personalizada para seu dispositivo!</p>
+
+  <label>Modelo do celular:</label>
+  <input id="ai-device" placeholder="Ex: Moto G04"
+  style="width:100%;padding:12px;margin:10px 0;border-radius:8px;box-sizing:border-box">
+
+  <label>Estilo de jogo:</label>
+  <select id="ai-style" style="width:100%;padding:12px;margin:10px 0;border-radius:8px">
+    <option value="capa">Puxar capa</option>
+    <option value="precisao">Precisão</option>
+    <option value="equilibrado">Equilibrado</option>
+  </select>
+
+  <button onclick="gerarEmpireAI()"
+  style="width:100%;padding:14px;background:#a855f7;color:white;border:0;border-radius:10px;font-weight:bold">
+    ✨ GERAR MINHA SENSI
+  </button>
+
+  <div id="ai-result" style="display:none;margin-top:20px">
+    <h3 style="color:#b45cff">Sua sensibilidade</h3>
+    <div id="ai-values"></div>
+    <p id="ai-description"></p>
+  </div>
+</section>
+
+<script>
+function gerarEmpireAI(){
+  const device = document.getElementById("ai-device").value.trim();
+  const style = document.getElementById("ai-style").value;
+
+  if(!device){
+    alert("Digite o modelo do seu celular!");
+    return;
+  }
+
+  let valores = {
+    capa:[185,178,170,160,35,120],
+    precisao:[165,155,145,135,30,100],
+    equilibrado:[175,165,155,145,32,110]
+  };
+
+  const nomes = [
+    "Geral","Ponto vermelho","Mira 2x",
+    "Mira 4x","AWM","Olhadinha"
+  ];
+
+  const resultado = valores[style];
+
+  document.getElementById("ai-values").innerHTML =
+    nomes.map((nome,i)=>
+      `<p style="background:#21182e;padding:10px;border-radius:8px">
+      ${nome}: <strong style="color:#c084fc">${resultado[i]}</strong></p>`
+    ).join("");
+
+  document.getElementById("ai-description").textContent =
+    "Configuração inicial para "+device+". Teste no treinamento e ajuste conforme sua resposta no jogo.";
+
+  document.getElementById("ai-result").style.display="block";
+}
+</script>
+ 
 </html>
