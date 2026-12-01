@@ -124,6 +124,9 @@ header{display:flex;gap:12px;align-items:center}.logo{width:52px;flex:none}heade
  <div id="vip" hidden></div>
 </section>
 </main>
-<script src="app.js?v=16"></script>
+<script>
+window.onerror = function (m, u, l) { var d = document.getElementById('semjs'); if (d) { d.hidden = false; d.textContent = 'Erro no app: ' + m + ' (linha ' + l + ')' } };
+</script>
+<script src="app.js?v=18" onerror="var d=document.getElementById('semjs');d.textContent='Não achei o arquivo app.js no GitHub. Crie esse arquivo com o texto do codigo-app.txt.'"></script>
 
 </html>
