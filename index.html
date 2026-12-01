@@ -24,22 +24,22 @@ button:disabled{opacity:.45}
 .row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
 .row span:last-child{font-weight:700;color:var(--hot);font-variant-numeric:tabular-nums;text-align:right}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:8px}
-nav button{margin:0;background:none;color:var(--mut);border-radius:0;font-size:13px;padding:16px 4px}
+nav button{min-width:0;margin:0;background:none;color:var(--mut);border-radius:0;font-size:12px;padding:16px 1px}
 nav button[aria-selected=true]{color:var(--hot);box-shadow:inset 0 -3px var(--hot)}
 .check{display:flex;gap:10px;align-items:flex-start;color:var(--fg);font-size:14px}
 .check input{width:20px;height:20px;flex:none}
 .big{font-size:44px;font-weight:800;color:var(--hot);text-align:center}
 textarea{font-size:12px;word-break:break-all}
 .ops{display:flex;gap:8px}.ops button{padding:13px 4px}.ops button[aria-pressed=true]{background:var(--hot);color:#160a00}
+header{display:flex;gap:12px;align-items:center}.logo{width:52px;flex:none}header h1{font-size:23px}
 .msg{min-height:1.5em;color:var(--ok);font-size:13px}
 </style>
 <main>
-<h1>Empire Store <b>Sensi</b></h1>
-<p class="mut">Sensibilidade para Free Fire</p>
+<header><svg class="logo" viewBox="300 85 425 630" aria-hidden="true"><path d="M342 270 L322 130 L432 204 L512 92 L592 204 L702 130 L682 270 Z" fill="#ff7a1a"/><g fill="none" stroke="#ff7a1a" stroke-width="30"><circle cx="512" cy="505" r="170"/><path d="M512 300V425M512 585V710M307 505H432M592 505H717"/></g><circle cx="512" cy="505" r="26" fill="#fff"/></svg><div><h1>Empire Store <b>Sensi</b></h1>
+<p class="mut">Sensibilidade para Free Fire</p></div></header>
 <p class="card" id="semjs">Os botões ainda não funcionam porque o app não foi carregado. Se este aviso continuar, abra o app pelo navegador Chrome.</p>
-aria-selected="false">VIP</button>
-<button role="tab" aria-selected="false" data-tab="ia">🤖 IA AVANÇADA</button>
-</nav>
+<nav role="tablist"><button aria-selected="true" data-s="s0">Sensi</button><button aria-selected="false" data-s="s4">Avançada</button><button aria-selected="false" data-s="s1">FPS</button><button aria-selected="false" data-s="s2">Prêmio</button><button aria-selected="false" data-s="s3">VIP</button></nav>
+
 <section id="s0">
  <form class="card" id="f">
   <h2>Gerar minha sensi</h2>
@@ -53,10 +53,26 @@ aria-selected="false">VIP</button>
  <div class="card" id="res" hidden>
   <h2 id="rtit"></h2><div id="vals"></div>
   <p class="mut">É um ponto de partida calculado pela RAM, tela e tipo de aparelho. Teste no treino e ajuste:</p>
-  <button class="alt" data-adj="-5">A mira passa da cabeça (baixar)</button>
-  <button class="alt" data-adj="5">A mira não chega na cabeça (subir)</button>
+  <label for="mira">O que você quer ajustar?</label><select id="mira"></select>
+  <button class="alt" data-adj="-5">Passa da cabeça (baixar 5)</button>
+  <button class="alt" data-adj="5">Não chega na cabeça (subir 5)</button>
   <button id="copiaS">Copiar sensi</button><p class="msg" id="m0" role="status"></p>
  </div>
+</section>
+
+<section id="s4" hidden>
+ <form class="card" id="fa">
+  <h2>Gerador avançado</h2>
+  <p class="mut">Usa os dados do celular, seu estilo de jogo e o que acontece com a mira. Funciona por regras. Teste no treino.</p>
+  <label for="amarca">Marca do celular</label><select id="amarca" required></select>
+  <label for="amodelo">Modelo</label><input id="amodelo" required maxlength="40" placeholder="Ex.: Moto G04">
+  <label for="aram">Memória RAM</label><select id="aram"></select>
+  <label for="ahz">Tela</label><select id="ahz"></select>
+  <label for="estilo">Estilo de jogo</label><select id="estilo"><option value="capa">Puxar capa</option><option value="rush">Rush (partir para cima)</option><option value="longe">Jogar de longe</option></select>
+  <label for="prob">O que acontece com a sua mira?</label><select id="prob"><option value="0">Ainda não testei</option><option value="-7">Passa da cabeça</option><option value="7">Não chega na cabeça</option></select>
+  <button>Gerar sensi avançada</button>
+ </form>
+ <div class="card" id="ares" hidden><h2 id="atit"></h2><div id="avals"></div><button type="button" id="acopia">Copiar sensi</button><p class="msg" id="m4" role="status"></p></div>
 </section>
 
 <section id="s1" hidden>
@@ -70,8 +86,8 @@ aria-selected="false">VIP</button>
 </section>
 
 <section id="s2" hidden>
- <div class="card" id="lock"><h2>Sensi Prêmio (grátis)</h2><p>Siga a gente para abrir. Toque nos dois botões:</p>
-  <button class="alt" id="tt">Seguir no TikTok</button><button class="alt" id="ig">Seguir no Instagram</button>
+ <div class="card" id="lock"><h2>Sensi Prêmio (grátis)</h2><p>Siga a gente no TikTok para abrir. Toque no botão:</p>
+  <button class="alt" id="tt">Seguir no TikTok</button>
   <p class="msg" id="m2" role="status"></p></div>
  <div class="card" id="prem" hidden><h2>Sensi Prêmio</h2><div id="pvals"></div></div>
 </section>
@@ -82,8 +98,8 @@ aria-selected="false">VIP</button>
   <div class="card"><h2>1. Faça o Pix</h2><div class="row"><span>Valor</span><span>R$ 10,00</span></div>
    <label for="chave">Chave Pix (celular)</label><input id="chave" readonly value="24992683955"><button class="alt" data-copy="chave">Copiar chave</button>
    <label for="brcode">Pix copia e cola (já com o valor)</label><textarea id="brcode" rows="4" readonly></textarea><button data-copy="brcode">Copiar Pix copia e cola</button></div>
-  <div class="card"><h2>2. Envie o comprovante</h2><p>Mande no Instagram da Empire Store Sensi o comprovante e o ID abaixo.</p>
-   <label for="did">ID do seu aparelho</label><input id="did" readonly><button class="alt" data-copy="did">Copiar ID</button></div>
+  <div class="card"><h2>2. Avise no TikTok</h2><p>Mande mensagem para <b>@empire.sensi0</b> com o nome de quem pagou, o horário do Pix e o ID abaixo.</p>
+   <label for="did">ID do seu aparelho</label><input id="did" readonly><button class="alt" data-copy="did">Copiar ID</button><a class="btn" id="falar" target="_blank" rel="noopener" href="https://www.tiktok.com/@empire.sensi0">Abrir nosso TikTok</a></div>
   <div class="card"><h2>3. Ative o VIP</h2><p class="mut">Depois de conferir o pagamento, enviamos seu código.</p>
    <label for="cod">Código VIP</label><textarea id="cod" rows="3" placeholder="Cole o código aqui"></textarea>
    <button id="ativar">Ativar VIP</button><p class="msg" id="m3" role="status"></p></div>
@@ -92,7 +108,7 @@ aria-selected="false">VIP</button>
 </section>
 </main>
 <script>
-// COLOQUE AQUI OS LINKS DOS SEUS PERFIS (entre as aspas)
+// LINK DO SEU TIKTOK
 const TIKTOK = "https://www.tiktok.com/@empire.sensi0";
 const PUB = {"kty":"EC","x":"2ydYaN5RPTt5Z1jCKMReDM_WbbXEGEz1nlkGLQhvmxo","y":"E5Y26V1k3QHsrA90dZAw-NbVpxSVbn3bLHoctPucUk8","crv":"P-256"};
 
@@ -102,8 +118,8 @@ const load = (k,d) => { try { return JSON.parse(localStorage.getItem('ess_'+k)) 
 const save = (k,v) => { try { localStorage.setItem('ess_'+k, JSON.stringify(v)) } catch {} };
 
 document.querySelectorAll('nav button').forEach((b,i,all) => b.onclick = () => {
-  all.forEach((x,j) => { x.setAttribute('aria-selected', i===j); $('s'+j).hidden = i!==j });
-  if (i===2) premium(); if (i===3) vipView(); scrollTo(0,0);
+  all.forEach(x => { x.setAttribute('aria-selected', x === b); $(x.dataset.s).hidden = x !== b });
+  if (b.dataset.s === 's2') premium(); if (b.dataset.s === 's3') vipView(); scrollTo(0,0);
 });
 
 async function copiar(texto, campo) {
@@ -137,13 +153,32 @@ $('f').onsubmit = e => {
   atual = calcular(cfg); save('cfg',cfg); save('sensi',atual); mostrar(); $('m0').textContent = '';
   $('res').scrollIntoView({behavior:'smooth'});
 };
+$('mira').innerHTML = NOMES.map((n,i) => `<option value="${i}">${n}</option>`).join('') + '<option value="todas">Todas de uma vez</option>';
 document.querySelectorAll('[data-adj]').forEach(b => b.onclick = () => {
-  atual = atual.map(v => clamp(v + Number(b.dataset.adj))); save('sensi',atual); mostrar(); $('m0').textContent = 'Sensi ajustada.';
+  const m = $('mira').value, d = Number(b.dataset.adj);
+  atual = atual.map((v,i) => m === 'todas' || Number(m) === i ? clamp(v + d) : v); save('sensi',atual); mostrar();
+  $('m0').textContent = m === 'todas' ? 'Todos os valores foram ajustados.' : `${NOMES[m]}: agora ${atual[m]}.`;
 });
 $('copiaS').onclick = async () => {
   const t = `Empire Store Sensi - ${cfg.marca} ${cfg.modelo}\n` + atual.map((v,i) => NOMES[i]+': '+v).join('\n');
   $('m0').textContent = await copiar(t) ? 'Sensi copiada.' : 'Não deu para copiar. Tire um print.';
 };
+
+// ---- Gerador avançado ----
+for (const k of ['marca','ram','hz']) { $('a'+k).innerHTML = $(k).innerHTML; $('a'+k).value = $(k).value }
+const ESTILOS = {capa:[5,8,5,0,0,0], rush:[10,5,0,0,0,10], longe:[0,0,-3,-8,-10,-5]};
+let avancada = '';
+$('fa').onsubmit = e => {
+  e.preventDefault();
+  if (!$('amodelo').value.trim()) return $('amodelo').focus();
+  cfg = {marca:$('amarca').value, modelo:$('amodelo').value.trim(), ram:$('aram').value, hz:$('ahz').value};
+  atual = calcular(cfg).map((v,i) => clamp(v + ESTILOS[$('estilo').value][i] + Number($('prob').value)));
+  save('cfg',cfg); save('sensi',atual); $('res').hidden = true;
+  avancada = `Empire Store Sensi - ${cfg.marca} ${cfg.modelo}\n` + atual.map((v,i) => NOMES[i]+': '+v).join('\n');
+  $('ares').hidden = false; $('atit').textContent = cfg.marca + ' ' + cfg.modelo; $('avals').innerHTML = linhas(atual); $('m4').textContent = '';
+  $('ares').scrollIntoView({behavior:'smooth'});
+};
+$('acopia').onclick = async () => { $('m4').textContent = await copiar(avancada) ? 'Sensi copiada.' : 'Não deu para copiar. Tire um print.' };
 
 // ---- FPS ----
 const GUIAS = {
@@ -168,13 +203,13 @@ DICAS.forEach((d,i) => {
 // ---- Prêmio ----
 let seguiu = load('seguiu', {});
 function premium() {
-  const ok = seguiu.tt && seguiu.ig;
+  const ok = seguiu.tt;
   $('lock').hidden = !!ok; $('prem').hidden = !ok;
   if (ok) $('pvals').innerHTML = atual
     ? '<p class="mut">Versão mais rápida da sua sensi, para quem puxa capa de perto.</p>' + linhas(atual.map((v,i) => clamp(v + [12,10,8,5,0,8][i])))
     : '<p>Gere sua sensi na aba Sensi para ver a versão Prêmio.</p>';
 }
-for (const [id,url] of [['tt',TIKTOK],['ig',INSTAGRAM]]) {
+for (const [id,url] of [['tt',TIKTOK]]) {
   const b = $(id); if (seguiu[id]) b.textContent += ' (aberto)';
   b.onclick = () => {
     if (!url) return $('m2').textContent = 'O link deste perfil ainda não foi adicionado.';
@@ -222,67 +257,5 @@ $('ativar').onclick = async () => {
 valido(load('cod','')).then(ok => { isVip = ok; vipView() });
 </script>
 
-<section id="empire-ai" style="background:#100d18;color:white;padding:20px;border-radius:16px;margin:15px;font-family:Arial">
-  <h2 style="color:#b45cff">🤖 EMPIRE AI</h2>
-  <p>Gere uma sensibilidade personalizada para seu dispositivo!</p>
-
-  <label>Modelo do celular:</label>
-  <input id="ai-device" placeholder="Ex: Moto G04"
-  style="width:100%;padding:12px;margin:10px 0;border-radius:8px;box-sizing:border-box">
-
-  <label>Estilo de jogo:</label>
-  <select id="ai-style" style="width:100%;padding:12px;margin:10px 0;border-radius:8px">
-    <option value="capa">Puxar capa</option>
-    <option value="precisao">Precisão</option>
-    <option value="equilibrado">Equilibrado</option>
-  </select>
-
-  <button onclick="gerarEmpireAI()"
-  style="width:100%;padding:14px;background:#a855f7;color:white;border:0;border-radius:10px;font-weight:bold">
-    ✨ GERAR MINHA SENSI
-  </button>
-
-  <div id="ai-result" style="display:none;margin-top:20px">
-    <h3 style="color:#b45cff">Sua sensibilidade</h3>
-    <div id="ai-values"></div>
-    <p id="ai-description"></p>
-  </div>
-</section>
-
-<script>
-function gerarEmpireAI(){
-  const device = document.getElementById("ai-device").value.trim();
-  const style = document.getElementById("ai-style").value;
-
-  if(!device){
-    alert("Digite o modelo do seu celular!");
-    return;
-  }
-
-  let valores = {
-    capa:[185,178,170,160,35,120],
-    precisao:[165,155,145,135,30,100],
-    equilibrado:[175,165,155,145,32,110]
-  };
-
-  const nomes = [
-    "Geral","Ponto vermelho","Mira 2x",
-    "Mira 4x","AWM","Olhadinha"
-  ];
-
-  const resultado = valores[style];
-
-  document.getElementById("ai-values").innerHTML =
-    nomes.map((nome,i)=>
-      `<p style="background:#21182e;padding:10px;border-radius:8px">
-      ${nome}: <strong style="color:#c084fc">${resultado[i]}</strong></p>`
-    ).join("");
-
-  document.getElementById("ai-description").textContent =
-    "Configuração inicial para "+device+". Teste no treinamento e ajuste conforme sua resposta no jogo.";
-
-  document.getElementById("ai-result").style.display="block";
-}
-</script>
- 
-</html>
+                                                                                            </html>
+                                                                                            
