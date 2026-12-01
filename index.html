@@ -30,6 +30,7 @@ nav button[aria-selected=true]{color:var(--hot);box-shadow:inset 0 -3px var(--ho
 .check input{width:20px;height:20px;flex:none}
 .big{font-size:44px;font-weight:800;color:var(--hot);text-align:center}
 textarea{font-size:12px;word-break:break-all}
+.ops{display:flex;gap:8px}.ops button{padding:13px 4px}.ops button[aria-pressed=true]{background:var(--hot);color:#160a00}
 .msg{min-height:1.5em;color:var(--ok);font-size:13px}
 </style>
 <main>
@@ -58,9 +59,10 @@ textarea{font-size:12px;word-break:break-all}
 </section>
 
 <section id="s1" hidden>
- <div class="card"><h2>Medidor de FPS da tela</h2><div class="big" id="fps">--</div>
-  <button id="medir">Medir agora</button>
-  <p class="mut">Mede quadros desta tela do app, não de dentro do jogo. O navegador ou a economia de bateria podem limitar o número.</p></div>
+ <div class="card"><h2>Escolha o FPS</h2>
+  <p class="mut">Cada opção é um guia. O app não muda o FPS do celular nem do jogo.</p>
+  <div class="ops"><button class="alt" data-fps="60" aria-pressed="false">60 FPS</button><button class="alt" data-fps="120" aria-pressed="false">120 FPS</button><button class="alt" data-fps="240" aria-pressed="false">240 FPS</button></div>
+  <div id="guia" aria-live="polite"></div></div>
  <div class="card"><h2>Preparar o celular para jogar</h2>
   <p class="mut">Faça cada ajuste no seu celular e marque. O app não muda nada sozinho, e o ganho depende do aparelho.</p>
   <div id="lista"></div><p class="msg" id="prog"></p></div>
@@ -144,15 +146,15 @@ $('copiaS').onclick = async () => {
 };
 
 // ---- FPS ----
-$('medir').onclick = () => {
-  $('medir').disabled = true; $('fps').textContent = '...';
-  let n = 0, ini;
-  requestAnimationFrame(function q(t) {
-    if (ini === undefined) ini = t; else n++;
-    if (t - ini < 3000) return requestAnimationFrame(q);
-    $('fps').textContent = Math.round(n * 1000 / (t - ini)) + ' FPS'; $('medir').disabled = false;
-  });
+const GUIAS = {
+  60: ['Funciona como meta para telas de 60 Hz ou mais.','No Free Fire, abra as configurações de vídeo e ative FPS alto, se aparecer.','Use gráficos baixos para o jogo ficar mais estável.'],
+  120: ['Precisa de tela de 120 Hz ou mais e de o jogo liberar essa taxa no seu aparelho.','Nas configurações de tela do celular, escolha 120 Hz, se existir.','No Free Fire, escolha a maior opção de FPS que aparecer e use gráficos baixos.'],
+  240: ['A maioria dos celulares não mostra 240 FPS. Toque de 240 Hz não é a mesma coisa que tela de 240 Hz.','Só é possível se a tela e o jogo oferecerem essa taxa. Confira as duas configurações.','Se a opção não existir, use a maior que o seu aparelho mostrar.']
 };
+document.querySelectorAll('[data-fps]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-fps]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('guia').innerHTML = `<h2 style="margin-top:14px">Guia ${b.dataset.fps} FPS</h2>` + GUIAS[b.dataset.fps].map(t => `<p>• ${t}</p>`).join('');
+});
 const DICAS = ['Reinicie o celular antes de jogar','Feche os apps abertos em segundo plano','Deixe pelo menos alguns GB de armazenamento livres','Desligue a economia de bateria durante o jogo','Se o celular tiver modo jogo, ative','Nas configurações de tela, escolha a maior taxa de atualização','No Free Fire, reduza os gráficos e ative FPS alto, se aparecer','Pause downloads e atualizações','Não jogue carregando se o aparelho estiver esquentando'];
 let feitos = load('dicas', []);
 const prog = () => $('prog').textContent = `${feitos.length} de ${DICAS.length} ajustes feitos`;
@@ -220,5 +222,5 @@ $('ativar').onclick = async () => {
 valido(load('cod','')).then(ok => { isVip = ok; vipView() });
 </script>
 
-   </html>
-   
+ </html>
+ 
