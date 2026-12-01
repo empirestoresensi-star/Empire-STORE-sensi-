@@ -201,7 +201,7 @@ DICAS.forEach((d,i) => {
 }); prog();
 
 // ---- Prêmio ----
-let seguiu = load('seguiu', {});
+let seguiu = {}; // não é salvo: bloqueia de novo ao reabrir
 function premium() {
   const ok = seguiu.tt;
   $('lock').hidden = !!ok; $('prem').hidden = !ok;
@@ -215,7 +215,7 @@ for (const [id,url] of [['tt',TIKTOK]]) {
     if (!url) return $('m2').textContent = 'O link deste perfil ainda não foi adicionado.';
     window.open(url, '_blank');
     if (!seguiu[id]) b.textContent += ' (aberto)';
-    seguiu[id] = true; save('seguiu',seguiu); setTimeout(premium, 1500);
+    seguiu[id] = true; setTimeout(premium, 1500);
   };
 }
 
@@ -257,5 +257,5 @@ $('ativar').onclick = async () => {
 valido(load('cod','')).then(ok => { isVip = ok; vipView() });
 </script>
 
-                                                                                            </html>
-                                                                                            
+ </html>
+ 
