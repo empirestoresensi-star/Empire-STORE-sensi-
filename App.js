@@ -1,4 +1,4 @@
-// LINK DO SEU TIKTOK
+
 const TIKTOK = "https://www.tiktok.com/@empire.sensi0";
 const PUB = {"kty":"EC","x":"2ydYaN5RPTt5Z1jCKMReDM_WbbXEGEz1nlkGLQhvmxo","y":"E5Y26V1k3QHsrA90dZAw-NbVpxSVbn3bLHoctPucUk8","crv":"P-256"};
 
@@ -171,4 +171,4 @@ $('ativar').onclick = async () => {
   else $('m3').textContent = 'Código inválido para este aparelho. Confira se copiou ele inteiro.';
 };
 valido(load('cod','')).then(ok => { isVip = ok; vipView() });
-  
+                                     
