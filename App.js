@@ -1,7 +1,6 @@
 
 const TIKTOK = "https://www.tiktok.com/@empire.sensi0";
 const PUB = {"kty":"EC","x":"2ydYaN5RPTt5Z1jCKMReDM_WbbXEGEz1nlkGLQhvmxo","y":"E5Y26V1k3QHsrA90dZAw-NbVpxSVbn3bLHoctPucUk8","crv":"P-256"};
-
 const $ = id => document.getElementById(id);
 $('semjs').hidden = true;
 const load = (k,d) => { try { return JSON.parse(localStorage.getItem('ess_'+k)) ?? d } catch { return d } };
@@ -171,4 +170,3 @@ $('ativar').onclick = async () => {
   else $('m3').textContent = 'Código inválido para este aparelho. Confira se copiou ele inteiro.';
 };
 valido(load('cod','')).then(ok => { isVip = ok; vipView() });
-                                     
